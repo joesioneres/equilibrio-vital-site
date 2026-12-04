@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+  /* Paleta institucional: verde esmeralda, verde suave, branco e dourado discreto */
+  --color-esmeralda: #137a4f;
+  --color-esmeralda-escuro: #0e5a3a;
+  --color-verde-suave: #eef4ef;
+  --color-verde-claro: #dde9e0;
+  --color-dourado: #b8934a;
+  --color-areia: #faf8f4;
+  --color-tinta: #2b2a26;
+  --color-tinta-suave: #55524a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-areia text-tinta antialiased;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--color-esmeralda-escuro);
+  }
+}
+
+/* Compensa o cabeçalho fixo ao navegar por âncoras */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Revelação suave ao rolar a página */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--color-dourado);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Link para pular o cabeçalho (acessibilidade) */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-esmeralda);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
